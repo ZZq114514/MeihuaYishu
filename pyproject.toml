@@ -1,6 +1,6 @@
 [build-system]
 # AVOID CHANGING REQUIRES: IT WILL BE UPDATED BY PYSCAFFOLD!
-requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5"]
+requires = ["setuptools>=46.1.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -40,7 +40,7 @@ package-dir = {"" = "src"}
 
 [tool.setuptools_scm]
 # 如果不需要自动版本管理，可以删除下面两行
-version_scheme = "no-guess-dev"
+# version_scheme = "no-guess-dev"
 # 如果要启用自动版本，将 version_scheme 改为 "release-branch-semver" 或保持默认
 
 [tool.pytest.ini_options]
