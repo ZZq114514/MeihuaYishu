@@ -3,7 +3,55 @@
 requires = ["setuptools>=46.1.0", "setuptools_scm[toml]>=5"]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "meihuayishu"
+version = "0.1.0"
+description = "梅花易数占卜库 - 支持时间、数字等多种起卦方式"
+readme = "README.md"
+authors = [
+    {name = "你的名字", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = []  # 核心零依赖，保持轻量
+
+[project.optional-dependencies]
+calendar = ["lunardate>=0.2.0"]  # 农历转换，按需安装
+dev = ["pytest>=7.0", "ruff>=0.1.0", "mypy>=1.0"]  # 开发工具
+
+[project.urls]
+Homepage = "https://gitcode.com/2301_76282700/MeihuaYishu"
+Repository = "https://gitcode.com/2301_76282700/MeihuaYishu.git"
+Documentation = "https://gitcode.com/2301_76282700/MeihuaYishu"
+
+[tool.setuptools]
+packages = ["meihuayishu"]
+package-dir = {"" = "src"}
+
 [tool.setuptools_scm]
-# For smarter version schemes and other configuration options,
-# check out https://github.com/pypa/setuptools_scm
+# 如果不需要自动版本管理，可以删除下面两行
 version_scheme = "no-guess-dev"
+# 如果要启用自动版本，将 version_scheme 改为 "release-branch-semver" 或保持默认
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+exclude = [".git", "__pycache__", "build", "dist"]
+
+[tool.mypy]
+python_version = "3.8"
+ignore_missing_imports = true
