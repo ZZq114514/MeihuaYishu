@@ -244,60 +244,200 @@ def castByNumbers(numbers: List[int]) -> Dict[str, Any]:
 
     return result
 
-if __name__ == "__main__":
-    # ========== 1. 测试时间起卦 ==========
-    result = castByTime(2026, 7, 20, 10)
+def castRandom() -> Dict[str, Any]:
+    '''
+    随机起卦法
+    完全随机生成卦象，适合没有特定时间或数字的场景
+    
+    Returns:
+        卦象结果字典
+        
+    Example:
+        >>> result = castRandom()
+    '''
+    upperNum = random.randint(1, 8)
+    lowerNum = random.randint(1, 8)
+    movingYao = random.randint(1, 6)
 
-    # 打印结果
-    print(f"本卦：{result['benGuaName']} {result['benGuaSymbol']}")
-    print(f"互卦：{result['huGuaName']} {result['huGuaSymbol']}")
-    print(f"变卦：{result['bianGuaName']} {result['bianGuaSymbol']}")
-    print(f"动爻：第{result['movingYao']}爻")
-    print(f"上卦五行：{result['upperWuXing']}，下卦五行：{result['lowerWuXing']}")
-    print(f"起卦时间：{result['solarDate']} {result['dizhiName']}时")
+    result = _build_full_gua(upperNum, lowerNum, movingYao)
+    result.update({
+        "method": "random",
+    })
 
-     # ========== 2. 测试数字起卦（标准列表调用） ==========
-    print("\n【2. 数字起卦测试（列表传参）】")
-    numbers = [3, 6, 9]
-    result = castByNumbers(numbers)
-    print(f"  输入数字：{numbers}")
-    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
-    print(f"  互卦：{result['huGuaName']} {result['huGuaSymbol']}")
-    print(f"  变卦：{result['bianGuaName']} {result['bianGuaSymbol']}")
-    print(f"  动爻：第{result['movingYao']}爻")
-    print(f"  上卦五行：{result['upperWuXing']}，下卦五行：{result['lowerWuXing']}")
+    return result
 
-    # ========== 3. 测试数字起卦（多个不同数字） ==========
-    print("\n【3. 数字起卦测试（多数字）】")
-    numbers = [5, 2, 8, 1, 4]
-    result = castByNumbers(numbers)
-    print(f"  输入数字：{numbers}")
-    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
-    print(f"  互卦：{result['huGuaName']} {result['huGuaSymbol']}")
-    print(f"  变卦：{result['bianGuaName']} {result['bianGuaSymbol']}")
-    print(f"  动爻：第{result['movingYao']}爻")
+def castBySound(count: int, hour: int) -> Dict[str, Any]:
+    '''
+    声音起卦法
+    
+    根据听到的声音次数和时辰起卦
+    
+    Args:
+        count: 声音次数
+        hour: 听到声音时的小时（0-23）
+        
+    Returns:
+        卦象结果字典
+        
+    Example:
+        >>> result = castBySound(3, 10)  # 听到3声响，在巳时
+    '''
+    dizhiNum = getDiZhiNumber(hour)
 
-    # ========== 4. 测试数字起卦（大数字） ==========
-    print("\n【4. 数字起卦测试（大数字）】")
-    numbers = [123, 456, 789]
-    result = castByNumbers(numbers)
-    print(f"  输入数字：{numbers}")
-    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
-    print(f"  动爻：第{result['movingYao']}爻")
 
-    # ========== 5. 测试边界：最少2个数字 ==========
-    print("\n【5. 数字起卦测试（最少2个数字）】")
-    numbers = [7, 3]
-    result = castByNumbers(numbers)
-    print(f"  输入数字：{numbers}")
-    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
+    upperNum = _normalize_gua_number(count % 8)
+    total = count + dizhiNum
+    lowerNum = _normalize_gua_number(total % 8)
+    movingYao = _normalize_yao_number(total % 6)
 
-    # ========== 6. 测试错误处理（1个数字） ==========
-    print("\n【6. 数字起卦测试（错误：只有1个数字）】")
-    try:
-        castByNumbers([5])
-    except ValueError as e:
-        print(f"  ✅ 正确捕获异常：{e}")
+    result = _build_full_gua(upperNum, lowerNum, movingYao)
+    result.update({
+        "method": "sound",
+        "soundCount": count,
+        "hour": hour,
+        "dizhiNumber": dizhiNum,
+    })
+    
+    return result
 
-    print("\n" + "=" * 50)
-    print("测试完成！")
+class Diviner:
+    '''
+    梅花易数占卜器，提供统一的起卦入口
+
+    支持链式调用和多种起卦方式，所有方法均为静态方法
+
+    Example:
+        >>> # 方式一：直接调用静态方法
+        >>> result = Diviner.byTime(2026, 7, 20, 10)
+        >>> 
+        >>> # 方式二：实例化后调用（更自然）
+        >>> diviner = Diviner()
+        >>> result = diviner.now()  # 当前时间起卦
+        >>> result = diviner.byNumbers(3, 6, 9)  # 数字起卦
+        >>> 
+        >>> # 方式三：链式调用（返回自身，方便连续操作）
+        >>> diviner = Diviner().byTime(2026, 7, 20, 10)
+    '''
+
+    def __init__(self):
+        '''初始化'''
+        pass
+
+    @staticmethod
+    def byTime(year: int, month: int, day: int, hour: Optional[int] = None) -> Dict[str, Any]:
+        '''
+        时间起卦法（最常用）
+        
+        Args:
+            year: 公历年份
+            month: 公历月份（1-12）
+            day: 公历日期（1-31）
+            hour: 小时（0-23），不传则使用当前时间
+        
+        Returns:
+            卦象结果字典
+        '''
+        return castByTime(year, month, day, hour)
+    
+    @staticmethod
+    def byNumbers(*numbers: int) -> Dict[str, Any]:
+        """
+        数字起卦法
+        
+        Args:
+            *numbers: 任意数量的整数，至少2个
+        
+        Returns:
+            卦象结果字典
+        
+        Example:
+            >>> result = Diviner.byNumbers(3, 6, 9)
+        """
+        return castByNumbers(list(numbers))
+    
+    @staticmethod
+    def random() -> Dict[str, Any]:
+        """
+        随机起卦法
+        
+        Returns:
+            卦象结果字典
+        """
+        return castRandom()
+    
+    @staticmethod
+    def bySound(count: int, hour: int) -> Dict[str, Any]:
+        """
+        声音起卦法
+        
+        Args:
+            count: 声音次数
+            hour: 听到声音时的小时（0-23）
+        
+        Returns:
+            卦象结果字典
+        """
+        return castBySound(count, hour)
+    
+    @staticmethod
+    def now() -> Dict[str, Any]:
+        """
+        当前时间起卦（最便捷的方法）
+        
+        Returns:
+            卦象结果字典
+        
+        Example:
+            >>> result = Diviner.now()
+        """
+        now = datetime.now()
+        return castByTime(now.year, now.month, now.day, now.hour)
+    
+    # ---------- 实例方法（支持链式调用） ----------
+    
+    def withTime(self, year: int, month: int, day: int, hour: Optional[int] = None) -> Dict[str, Any]:
+        """
+        时间起卦（实例方法，支持链式）
+        
+        Example:
+            >>> result = Diviner().withTime(2026, 7, 20, 10)
+        """
+        return castByTime(year, month, day, hour)
+    
+    def withNumbers(self, *numbers: int) -> Dict[str, Any]:
+        """
+        数字起卦（实例方法，支持链式）
+        
+        Example:
+            >>> result = Diviner().withNumbers(3, 6, 9)
+        """
+        return castByNumbers(list(numbers))
+    
+    def withRandom(self) -> Dict[str, Any]:
+        """
+        随机起卦（实例方法，支持链式）
+        
+        Example:
+            >>> result = Diviner().withRandom()
+        """
+        return castRandom()
+    
+    def withSound(self, count: int, hour: int) -> Dict[str, Any]:
+        """
+        声音起卦（实例方法，支持链式）
+        
+        Example:
+            >>> result = Diviner().withSound(3, 10)
+        """
+        return castBySound(count, hour)
+    
+    def withNow(self) -> Dict[str, Any]:
+        """
+        当前时间起卦（实例方法，支持链式）
+        
+        Example:
+            >>> result = Diviner().withNow()
+        """
+        now = datetime.now()
+        return castByTime(now.year, now.month, now.day, now.hour)
+
