@@ -206,9 +206,46 @@ def castByTime(year: int, month: int, day: int, hour: Optional[int] = None) -> D
 
     return result
 
+def castByNumbers(numbers: List[int]) -> Dict[str, Any]:
+    '''
+    数字起卦法
+    
+    用户提供一组数字，自动分组计算上下卦和动爻
+    
+    Args:
+        numbers: 数字列表，至少包含2个数字
+        
+    Returns:
+        卦象结果字典
+        
+    Example:
+        >>> result = castByNumbers([3, 6, 9])
+        
+    Raises:
+        ValueError: 如果数字列表长度小于2
+    '''
+    if len(numbers) < 2:
+        raise ValueError("至少需要两个数字才能起卦")
+    
+    mid = len(numbers) // 2
+    upperSum = sum(numbers[:mid])
+    lowerSum = sum(numbers[mid:])
+    totalSum = sum(numbers)
+
+    upperNum = _normalize_gua_number(upperSum % 8)
+    lowerNum = _normalize_gua_number(lowerSum % 8)
+    movingYao = _normalize_yao_number(totalSum % 6)
+
+    result = _build_full_gua(upperNum, lowerNum, movingYao)
+    result.update({
+        "method": "numbers",
+        "inputNumbers": numbers,
+    })
+
+    return result
 
 if __name__ == "__main__":
-    # 测试时间起卦
+    # ========== 1. 测试时间起卦 ==========
     result = castByTime(2026, 7, 20, 10)
 
     # 打印结果
@@ -218,3 +255,49 @@ if __name__ == "__main__":
     print(f"动爻：第{result['movingYao']}爻")
     print(f"上卦五行：{result['upperWuXing']}，下卦五行：{result['lowerWuXing']}")
     print(f"起卦时间：{result['solarDate']} {result['dizhiName']}时")
+
+     # ========== 2. 测试数字起卦（标准列表调用） ==========
+    print("\n【2. 数字起卦测试（列表传参）】")
+    numbers = [3, 6, 9]
+    result = castByNumbers(numbers)
+    print(f"  输入数字：{numbers}")
+    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
+    print(f"  互卦：{result['huGuaName']} {result['huGuaSymbol']}")
+    print(f"  变卦：{result['bianGuaName']} {result['bianGuaSymbol']}")
+    print(f"  动爻：第{result['movingYao']}爻")
+    print(f"  上卦五行：{result['upperWuXing']}，下卦五行：{result['lowerWuXing']}")
+
+    # ========== 3. 测试数字起卦（多个不同数字） ==========
+    print("\n【3. 数字起卦测试（多数字）】")
+    numbers = [5, 2, 8, 1, 4]
+    result = castByNumbers(numbers)
+    print(f"  输入数字：{numbers}")
+    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
+    print(f"  互卦：{result['huGuaName']} {result['huGuaSymbol']}")
+    print(f"  变卦：{result['bianGuaName']} {result['bianGuaSymbol']}")
+    print(f"  动爻：第{result['movingYao']}爻")
+
+    # ========== 4. 测试数字起卦（大数字） ==========
+    print("\n【4. 数字起卦测试（大数字）】")
+    numbers = [123, 456, 789]
+    result = castByNumbers(numbers)
+    print(f"  输入数字：{numbers}")
+    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
+    print(f"  动爻：第{result['movingYao']}爻")
+
+    # ========== 5. 测试边界：最少2个数字 ==========
+    print("\n【5. 数字起卦测试（最少2个数字）】")
+    numbers = [7, 3]
+    result = castByNumbers(numbers)
+    print(f"  输入数字：{numbers}")
+    print(f"  本卦：{result['benGuaName']} {result['benGuaSymbol']}")
+
+    # ========== 6. 测试错误处理（1个数字） ==========
+    print("\n【6. 数字起卦测试（错误：只有1个数字）】")
+    try:
+        castByNumbers([5])
+    except ValueError as e:
+        print(f"  ✅ 正确捕获异常：{e}")
+
+    print("\n" + "=" * 50)
+    print("测试完成！")
