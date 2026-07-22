@@ -187,6 +187,174 @@ The divination result is a dictionary with the following fields:
         "bianLowerGua": {"name": "巽", ...},
     }
 
+📋 Field Reference
+------------------
+
+.. list-table:: Response Dictionary Fields
+    :header-rows: 1
+    :widths: 15 10 20 25
+
+    * - Field Name
+      - Type
+      - Description
+      - Example
+    * - **Original Hexagram**
+      - 
+      - 
+      - 
+    * - ``benGuaName``
+      - str
+      - Full 64‑hexagram name
+      - ``"Feng Shui Huan"``
+    * - ``benGuaSymbol``
+      - str
+      - Trigram symbols (inline)
+      - ``"☴☵"``
+    * - ``benGuaDisplay``
+      - str
+      - Trigram symbols (two‑line)
+      - ``"☴\\n☵"``
+    * - ``upperGua``
+      - dict
+      - Upper trigram details (name/symbol/wuXing/nature)
+      - ``{"name":"Xun","symbol":"☴",...}``
+    * - ``lowerGua``
+      - dict
+      - Lower trigram details
+      - ``{"name":"Kan","symbol":"☵",...}``
+    * - ``upperWuXing``
+      - str
+      - Upper trigram's Wu Xing
+      - ``"Wood"``
+    * - ``lowerWuXing``
+      - str
+      - Lower trigram's Wu Xing
+      - ``"Water"``
+    * - ``benYaoLines``
+      - List[int]
+      - 6‑line structure (1=yang, 0=yin, bottom to top)
+      - ``[0, 1, 0, 0, 1, 1]``
+    * - ``movingYao``
+      - int
+      - Moving line position (1=bottom ~ 6=top)
+      - ``5``
+    * - **Mutual Hexagram**
+      - 
+      - 
+      - 
+    * - ``huGuaName``
+      - str
+      - Mutual hexagram name
+      - ``"Shan Lei Yi"``
+    * - ``huGuaSymbol``
+      - str
+      - Mutual hexagram symbol (inline)
+      - ``"☶☳"``
+    * - ``huGuaDisplay``
+      - str
+      - Mutual hexagram symbol (two‑line)
+      - ``"☶\\n☳"``
+    * - ``huUpperGua``
+      - dict
+      - Mutual upper trigram details
+      - ``{"name":"Gen","symbol":"☶",...}``
+    * - ``huLowerGua``
+      - dict
+      - Mutual lower trigram details
+      - ``{"name":"Zhen","symbol":"☳",...}``
+    * - ``huUpperWuXing``
+      - str
+      - Mutual upper trigram's Wu Xing
+      - ``"Earth"``
+    * - ``huLowerWuXing``
+      - str
+      - Mutual lower trigram's Wu Xing
+      - ``"Wood"``
+    * - **Changing Hexagram**
+      - 
+      - 
+      - 
+    * - ``bianGuaName``
+      - str
+      - Changing hexagram name
+      - ``"Shan Shui Meng"``
+    * - ``bianGuaSymbol``
+      - str
+      - Changing hexagram symbol (inline)
+      - ``"☶☵"``
+    * - ``bianGuaDisplay``
+      - str
+      - Changing hexagram symbol (two‑line)
+      - ``"☶\\n☵"``
+    * - ``bianUpperGua``
+      - dict
+      - Changing upper trigram details
+      - ``{"name":"Gen","symbol":"☶",...}``
+    * - ``bianLowerGua``
+      - dict
+      - Changing lower trigram details
+      - ``{"name":"Kan","symbol":"☵",...}``
+    * - ``bianUpperWuXing``
+      - str
+      - Changing upper trigram's Wu Xing
+      - ``"Earth"``
+    * - ``bianLowerWuXing``
+      - str
+      - Changing lower trigram's Wu Xing
+      - ``"Water"``
+    * - ``bianYaoLines``
+      - List[int]
+      - Changing hexagram 6‑line structure
+      - ``[0, 1, 0, 0, 0, 1]``
+    * - **Metadata**
+      - 
+      - 
+      - 
+    * - ``method``
+      - str
+      - Casting method (time/numbers/random/sound)
+      - ``"numbers"``
+    * - ``inputNumbers``
+      - List[int]
+      - User input numbers (number casting only)
+      - ``[5, 6]``
+    * - ``solarDate``
+      - str
+      - Gregorian date (time casting only)
+      - ``"2026-07-20"``
+    * - ``lunarYear``
+      - int
+      - Lunar year (time casting only)
+      - ``2026``
+    * - ``lunarMonth``
+      - int
+      - Lunar month (time casting only)
+      - ``6``
+    * - ``lunarDay``
+      - int
+      - Lunar day (time casting only)
+      - ``7``
+    * - ``dizhiName``
+      - str
+      - Earthly Branch name (time/sound casting only)
+      - ``"Si"``
+    * - ``dizhiNumber``
+      - int
+      - Earthly Branch number (time/sound casting only)
+      - ``6``
+    * - ``isLeapMonth``
+      - bool
+      - Whether it's a leap month (time casting only)
+      - ``False``
+    * - ``soundCount``
+      - int
+      - Number of sounds (sound casting only)
+      - ``3``
+    * - ``hour``
+      - int
+      - Hour (sound casting only)
+      - ``10``
+
 🔄 Using Data Models (Type‑Safe)
 =================================
 

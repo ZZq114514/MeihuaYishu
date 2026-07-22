@@ -190,6 +190,174 @@
         "bianLowerGua": {"name": "巽", ...},
     }
 
+📋 字段詳解
+------------
+
+.. list-table:: 返還字段一覽
+    :header-rows: 1
+    :widths: 15 10 20 25
+
+    * - 字段名
+      - 類
+      - 釋義
+      - 示例
+    * - **本卦**
+      - 
+      - 
+      - 
+    * - ``benGuaName``
+      - str
+      - 六十四卦之正名
+      - ``"風水渙"``
+    * - ``benGuaSymbol``
+      - str
+      - 卦符（橫排）
+      - ``"☴☵"``
+    * - ``benGuaDisplay``
+      - str
+      - 卦符（豎排）
+      - ``"☴\\n☵"``
+    * - ``upperGua``
+      - dict
+      - 上卦之詳（名/符/五行/性）
+      - ``{"name":"巽","symbol":"☴",...}``
+    * - ``lowerGua``
+      - dict
+      - 下卦之詳
+      - ``{"name":"坎","symbol":"☵",...}``
+    * - ``upperWuXing``
+      - str
+      - 上卦五行
+      - ``"木"``
+    * - ``lowerWuXing``
+      - str
+      - 下卦五行
+      - ``"水"``
+    * - ``benYaoLines``
+      - List[int]
+      - 六爻結構（1陽0陰，自下而上）
+      - ``[0, 1, 0, 0, 1, 1]``
+    * - ``movingYao``
+      - int
+      - 動爻之位（1初爻 ~ 6上爻）
+      - ``5``
+    * - **互卦**
+      - 
+      - 
+      - 
+    * - ``huGuaName``
+      - str
+      - 互卦之名
+      - ``"山雷頤"``
+    * - ``huGuaSymbol``
+      - str
+      - 互卦卦符（橫排）
+      - ``"☶☳"``
+    * - ``huGuaDisplay``
+      - str
+      - 互卦卦符（豎排）
+      - ``"☶\\n☳"``
+    * - ``huUpperGua``
+      - dict
+      - 互卦上卦之詳
+      - ``{"name":"艮","symbol":"☶",...}``
+    * - ``huLowerGua``
+      - dict
+      - 互卦下卦之詳
+      - ``{"name":"震","symbol":"☳",...}``
+    * - ``huUpperWuXing``
+      - str
+      - 互卦上卦五行
+      - ``"土"``
+    * - ``huLowerWuXing``
+      - str
+      - 互卦下卦五行
+      - ``"木"``
+    * - **變卦**
+      - 
+      - 
+      - 
+    * - ``bianGuaName``
+      - str
+      - 變卦之名
+      - ``"山水蒙"``
+    * - ``bianGuaSymbol``
+      - str
+      - 變卦卦符（橫排）
+      - ``"☶☵"``
+    * - ``bianGuaDisplay``
+      - str
+      - 變卦卦符（豎排）
+      - ``"☶\\n☵"``
+    * - ``bianUpperGua``
+      - dict
+      - 變卦上卦之詳
+      - ``{"name":"艮","symbol":"☶",...}``
+    * - ``bianLowerGua``
+      - dict
+      - 變卦下卦之詳
+      - ``{"name":"坎","symbol":"☵",...}``
+    * - ``bianUpperWuXing``
+      - str
+      - 變卦上卦五行
+      - ``"土"``
+    * - ``bianLowerWuXing``
+      - str
+      - 變卦下卦五行
+      - ``"水"``
+    * - ``bianYaoLines``
+      - List[int]
+      - 變卦六爻結構
+      - ``[0, 1, 0, 0, 0, 1]``
+    * - **元數據**
+      - 
+      - 
+      - 
+    * - ``method``
+      - str
+      - 起卦之法（time/numbers/random/sound）
+      - ``"numbers"``
+    * - ``inputNumbers``
+      - List[int]
+      - 所報之數（數字起卦時有）
+      - ``[5, 6]``
+    * - ``solarDate``
+      - str
+      - 公曆之日（時辰起卦時有）
+      - ``"2026-07-20"``
+    * - ``lunarYear``
+      - int
+      - 農曆之年（時辰起卦時有）
+      - ``2026``
+    * - ``lunarMonth``
+      - int
+      - 農曆之月（時辰起卦時有）
+      - ``6``
+    * - ``lunarDay``
+      - int
+      - 農曆之日（時辰起卦時有）
+      - ``7``
+    * - ``dizhiName``
+      - str
+      - 時辰地支之名（時辰/音聲起卦時有）
+      - ``"巳"``
+    * - ``dizhiNumber``
+      - int
+      - 時辰地支之序（時辰/音聲起卦時有）
+      - ``6``
+    * - ``isLeapMonth``
+      - bool
+      - 是否閏月（時辰起卦時有）
+      - ``False``
+    * - ``soundCount``
+      - int
+      - 音聲之數（音聲起卦時有）
+      - ``3``
+    * - ``hour``
+      - int
+      - 時辰（音聲起卦時有）
+      - ``10``
+
 🔄 型類之體（Type‑Safe）
 ========================
 
