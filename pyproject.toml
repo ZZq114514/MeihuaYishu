@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meihuayishu"
-version = "0.1.0"
+version = "0.1.1"
 description = "梅花易数占卜库 - 支持时间、数字等多种起卦方式"
 readme = "README.rst"
 authors = [
