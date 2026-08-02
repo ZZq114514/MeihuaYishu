@@ -420,7 +420,7 @@
 
 此庫以 MIT 許可釋出。詳見 `LICENSE`_。
 
-.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE
+.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE.txt
 
 🤝 來者
 ========

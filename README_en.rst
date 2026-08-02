@@ -420,7 +420,7 @@ If the `skeleton.py` module is configured as a console script, you can use it fr
 
 This project is licensed under the MIT License. See the `LICENSE`_ file for details.
 
-.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE
+.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE.txt
 
 🤝 Contributing
 ================

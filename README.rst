@@ -420,7 +420,7 @@ MeihuaYishu
 
 本项目使用 MIT 许可证。详见 `LICENSE`_ 文件。
 
-.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE
+.. _LICENSE: https://gitcode.com/2301_76282700/MeihuaYishu/blob/main/LICENSE.txt
 
 🤝 贡献
 ========
